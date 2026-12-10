@@ -86,9 +86,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
     newTag: sha-1499932
   - name: ghcr.io/pj-hoakari/tolo-observation
-    newTag: sha-127aa0d
+    newTag: sha-2c9ef25
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
-    newTag: sha-127aa0d
+    newTag: sha-2c9ef25
   - name: ghcr.io/pj-hoakari/tolo-operation
     newTag: sha-e71c4e2
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
@@ -104,11 +104,11 @@ images:
   - name: ghcr.io/pj-hoakari/jetstream-http-push
     newTag: sha-ef072ef
   - name: ghcr.io/pj-hoakari/tolo-flow-control
-    newTag: sha-ab56800
+    newTag: sha-58f01fe
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
     newTag: sha-e1e8857
   - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-d18719c
+    newTag: sha-3691790
   - name: nats
     newTag: 2-alpine
     digest: sha256:7ae34c25dfd6fe2e01c6483eabef20d796690fdcac6c4d94ca780a6cf9877fde
