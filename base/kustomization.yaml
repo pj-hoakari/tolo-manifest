@@ -104,7 +104,7 @@ images:
   - name: ghcr.io/pj-hoakari/jetstream-http-push
     newTag: sha-ef072ef
   - name: ghcr.io/pj-hoakari/tolo-flow-control
-    newTag: sha-58f01fe
+    newTag: sha-11744fa
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
     newTag: sha-e1e8857
   - name: ghcr.io/pj-hoakari/tolo-web
