@@ -3,6 +3,32 @@ spring:
     oauth2:
       authorizationserver:
         client:
+          staff-app:
+            registration:
+              client-id: tolo-staff-mobile
+              client-name: Staff app
+              client-authentication-methods:
+                - none
+              authorization-grant-types:
+                - authorization_code
+                - refresh_token
+                - urn:ietf:params:oauth:grant-type:token-exchange
+              redirect-uris:
+                - dev.usbharu.tolostaff:/oauth2redirect
+              scopes:
+                - openid
+                - profile
+                - tenant.read
+                - events.read
+                - events.operate
+            require-proof-key: true
+            require-authorization-consent: false
+            token:
+              reuse-refresh-tokens: false
+              refresh-token-time-to-live: 1h
+              authorization-code-time-to-live: 5m
+              access-token-time-to-live: 15m
+              access-token-format: self-contained
           console-ui:
             registration:
               client-id: console-ui
@@ -123,6 +149,13 @@ spring:
 
 tolo-idp:
   clients:
+    staff-app:
+      allowed-audiences:
+        - backend-api
+      allowed-token-exchange-transitions:
+        - tenant_access:event_access
+      tenant-access-ttl: 15m
+      event-access-ttl: 10m
     console-ui:
       allowed-audiences:
         - backend-api
