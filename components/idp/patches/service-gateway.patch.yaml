@@ -14,3 +14,9 @@ spec:
                 configMapKeyRef:
                   name: tolo-idp-public
                   key: issuer
+            - name: TOLO_GATEWAY_PUBLIC_URL
+              value: null
+              valueFrom:
+                configMapKeyRef:
+                  name: tolo-idp-public
+                  key: gateway-public-url
