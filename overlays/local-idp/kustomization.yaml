@@ -16,6 +16,7 @@ configMapGenerator:
     literals:
       - issuer=http://auth.tolo.localhost:18080
       - web-origin=http://tolo.localhost
+      - gateway-public-url=http://localhost:8080
 secretGenerator:
   - name: tolo
     behavior: merge

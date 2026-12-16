@@ -84,6 +84,7 @@ ConfigMap `tolo-idp-public`
 | --- | --- |
 | `issuer` | IdP の issuer。ブラウザと service-gateway、web の Pod が同じ URL で届く必要がある |
 | `web-origin` | web の `ROOT_DOMAIN` のオリジン。IdP のログイン画面、client の redirect URI、`/api/login` で許す Origin がここから決まる |
+| `gateway-public-url` | クライアントが service-gateway に接続する公開 URL（スキームとホストのみ。パス・クエリ・フラグメントなし）。DPoP proof の `htu` 検証に使う。未設定や実際の接続 URL との不一致は DPoP 束縛トークンの要求を `unauthenticated` にする |
 
 Secret `tolo` には、base のキーに加えて次のキーを入れる
 
