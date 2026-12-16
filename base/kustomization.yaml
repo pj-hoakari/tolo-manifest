@@ -74,7 +74,7 @@ configMapGenerator:
       - seed/guest-messages.json
 images:
   - name: ghcr.io/pj-hoakari/tolo-service-gateway
-    newTag: sha-6de5813
+    newTag: sha-7d21461
   - name: ghcr.io/pj-hoakari/tolo-fakeidp
     newTag: sha-91f4f63
   - name: ghcr.io/pj-hoakari/tolo-tenant-management
@@ -86,9 +86,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
     newTag: sha-91daa34
   - name: ghcr.io/pj-hoakari/tolo-observation
-    newTag: sha-f20c205
+    newTag: sha-d3a5df1
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
-    newTag: sha-f20c205
+    newTag: sha-d3a5df1
   - name: ghcr.io/pj-hoakari/tolo-operation
     newTag: sha-6e6772d
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
@@ -108,7 +108,7 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
     newTag: sha-b0d336a
   - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-a4c7068
+    newTag: sha-28ab724
   - name: nats
     newTag: 2-alpine
     digest: sha256:7ae34c25dfd6fe2e01c6483eabef20d796690fdcac6c4d94ca780a6cf9877fde
