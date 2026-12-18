@@ -74,13 +74,13 @@ configMapGenerator:
       - seed/guest-messages.json
 images:
   - name: ghcr.io/pj-hoakari/tolo-service-gateway
-    newTag: sha-7d21461
+    newTag: sha-8eb22fa
   - name: ghcr.io/pj-hoakari/tolo-fakeidp
     newTag: sha-91f4f63
   - name: ghcr.io/pj-hoakari/tolo-tenant-management
-    newTag: sha-c2ad072
+    newTag: sha-a685399
   - name: ghcr.io/pj-hoakari/tolo-tenant-management-migrate
-    newTag: sha-c2ad072
+    newTag: sha-a685399
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring
     newTag: sha-91daa34
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
