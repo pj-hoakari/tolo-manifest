@@ -74,41 +74,41 @@ configMapGenerator:
       - seed/guest-messages.json
 images:
   - name: ghcr.io/pj-hoakari/tolo-service-gateway
-    newTag: sha-8eb22fa
+    newTag: sha-8f3b484
   - name: ghcr.io/pj-hoakari/tolo-fakeidp
     newTag: sha-91f4f63
   - name: ghcr.io/pj-hoakari/tolo-tenant-management
-    newTag: sha-a685399
+    newTag: sha-f4f2f90
   - name: ghcr.io/pj-hoakari/tolo-tenant-management-migrate
-    newTag: sha-a685399
+    newTag: sha-f4f2f90
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring
-    newTag: sha-91daa34
+    newTag: sha-6e72da8
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
-    newTag: sha-91daa34
+    newTag: sha-6e72da8
   - name: ghcr.io/pj-hoakari/tolo-observation
-    newTag: sha-d3a5df1
+    newTag: sha-0f5a0e1
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
-    newTag: sha-d3a5df1
+    newTag: sha-0f5a0e1
   - name: ghcr.io/pj-hoakari/tolo-operation
-    newTag: sha-6e6772d
+    newTag: sha-1b7fe0f
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
-    newTag: sha-6e6772d
+    newTag: sha-1b7fe0f
   - name: ghcr.io/pj-hoakari/tolo-guest
-    newTag: sha-01dd3a0
+    newTag: sha-6ce8edd
   - name: ghcr.io/pj-hoakari/tolo-guest-migrate
-    newTag: sha-01dd3a0
+    newTag: sha-6ce8edd
   - name: ghcr.io/pj-hoakari/tolo-realtime
-    newTag: sha-0ae71f5
+    newTag: sha-eec627e
   - name: ghcr.io/pj-hoakari/tolo-realtime-migrate
-    newTag: sha-0ae71f5
+    newTag: sha-eec627e
   - name: ghcr.io/pj-hoakari/jetstream-http-push
     newTag: sha-6be7d17
   - name: ghcr.io/pj-hoakari/tolo-flow-control
-    newTag: sha-786972b
+    newTag: sha-e16e492
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
-    newTag: sha-b0d336a
+    newTag: sha-b931a43
   - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-7ed66a1
+    newTag: sha-505c8d4
   - name: nats
     newTag: 2-alpine
     digest: sha256:7ae34c25dfd6fe2e01c6483eabef20d796690fdcac6c4d94ca780a6cf9877fde
