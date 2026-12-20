@@ -106,7 +106,7 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-flow-control
     newTag: sha-e16e492
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
-    newTag: sha-b931a43
+    newTag: sha-384af7f
   - name: ghcr.io/pj-hoakari/tolo-web
     newTag: sha-505c8d4
   - name: nats
