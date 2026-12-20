@@ -2,6 +2,7 @@
   {
     "kind": "venue",
     "components": [
+      "GUEST_COMPONENT_GUIDE_MAP",
       "GUEST_COMPONENT_CROWD",
       "GUEST_COMPONENT_QUEUES",
       "GUEST_COMPONENT_STAFF_MESSAGES"
