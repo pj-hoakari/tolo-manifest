@@ -30,7 +30,7 @@ tasks:
             - |
               {
                 echo "introspection-client-secret=$(openssl rand -hex 16)"
-                for svc in tenant-management graph-authoring observation operation guest realtime; do
+                for svc in tenant-management graph-authoring observation operation guest realtime notification; do
                   echo "${svc}-db-password=$(openssl rand -hex 16)"
                 done
               } > {{.LOCAL_DIR}}/secrets.env

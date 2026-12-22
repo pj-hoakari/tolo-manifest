@@ -33,6 +33,7 @@ overlay は次のキーを持つ `tolo` を用意する
 | `operation-db-password` | operation、operation-db |
 | `guest-db-password` | guest、guest-db |
 | `realtime-db-password` | realtime、realtime-db |
+| `notification-db-password` | notification、notification-db |
 
 DB のパスワードは `DATABASE_URL` にそのまま埋め込まれるので、URL で使える文字（16 進数など）だけで作る
 
@@ -41,6 +42,15 @@ DB のパスワードは `DATABASE_URL` にそのまま埋め込まれるので�
 base は Firebase の接続先を設定しないので、overlay が edge-bridge、realtime、web の env に足す  
 edge-bridge と realtime は `FIRESTORE_PROJECT_ID` がないと起動しない  
 `overlays/local` はエミュレータを置き、その接続先を patch で足している
+
+### プッシュ通知の送信先
+
+base は notification の送信先を設定しないので、overlay が次のどちらか一方を env に足す。どちらもないとき、両方あるときは起動しない
+
+- `FCM_PROJECT_ID`: FCM へ送る。`cloudmessaging.messages.create` の権限を持つサービスアカウントの資格情報も `GOOGLE_APPLICATION_CREDENTIALS` で渡す
+- `PUSH_LOG_ONLY=true`: 送らずにログに出す。`overlays/local` はこちらを使う
+
+NetworkPolicy で通信を絞る overlay は、service-gateway から notification の 8080、notification から service-gateway の 8080（内部 JWT の JWKS）と notification-db の 5432 への通信を許す。FCM へ送るなら、notification から `*.googleapis.com` の 443 への通信も許す
 
 ### 固定のテナントとサブドメイン
 

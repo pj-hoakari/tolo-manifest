@@ -35,6 +35,10 @@ resources:
   - realtime/realtime.service.yaml
   - realtime/realtime-db.statefulset.yaml
   - realtime/realtime-db.service.yaml
+  - notification/notification.deployment.yaml
+  - notification/notification.service.yaml
+  - notification/notification-db.statefulset.yaml
+  - notification/notification-db.service.yaml
   - push-relay/push-relay.deployment.yaml
   - flow-control/flow-control.deployment.yaml
   - flow-control/flow-control.service.yaml
@@ -74,7 +78,7 @@ configMapGenerator:
       - seed/guest-messages.json
 images:
   - name: ghcr.io/pj-hoakari/tolo-service-gateway
-    newTag: sha-e8ec91f
+    newTag: sha-27e15a0
   - name: ghcr.io/pj-hoakari/tolo-fakeidp
     newTag: sha-91f4f63
   - name: ghcr.io/pj-hoakari/tolo-tenant-management
@@ -90,9 +94,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
     newTag: sha-7d00627
   - name: ghcr.io/pj-hoakari/tolo-operation
-    newTag: sha-1b7fe0f
+    newTag: sha-e8e2344
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
-    newTag: sha-1b7fe0f
+    newTag: sha-e8e2344
   - name: ghcr.io/pj-hoakari/tolo-guest
     newTag: sha-5f89672
   - name: ghcr.io/pj-hoakari/tolo-guest-migrate
@@ -101,6 +105,10 @@ images:
     newTag: sha-97c5788
   - name: ghcr.io/pj-hoakari/tolo-realtime-migrate
     newTag: sha-97c5788
+  - name: ghcr.io/pj-hoakari/tolo-notification
+    newTag: sha-90fa006
+  - name: ghcr.io/pj-hoakari/tolo-notification-migrate
+    newTag: sha-90fa006
   - name: ghcr.io/pj-hoakari/jetstream-http-push
     newTag: sha-6be7d17
   - name: ghcr.io/pj-hoakari/tolo-flow-control
