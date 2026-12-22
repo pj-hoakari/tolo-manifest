@@ -108,7 +108,7 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
     newTag: sha-ca49174
   - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-cc67406
+    newTag: sha-6d99c39
   - name: nats
     newTag: 2-alpine
     digest: sha256:7ae34c25dfd6fe2e01c6483eabef20d796690fdcac6c4d94ca780a6cf9877fde
