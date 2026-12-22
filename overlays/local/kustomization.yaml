@@ -8,6 +8,7 @@ resources:
   - firebase-emulator.service.yaml
 patches:
   - path: edge-bridge.patch.yaml
+  - path: notification.patch.yaml
   - path: realtime.patch.yaml
   - path: web.patch.yaml
 secretGenerator:
