@@ -6,6 +6,7 @@ TTL_DAYS="${PREVIEW_TTL_DAYS:-7}"
 DOMAIN="${PREVIEW_DOMAIN:-tolo.mercuryksm.net}"
 OWNER="${GITHUB_REPOSITORY%%/*}"
 KUSTOMIZATION=base/kustomization.yaml
+STATUS_MARKER="<!-- tolo-preview-status -->"
 
 images_of() {
   case "$1" in
@@ -162,6 +163,7 @@ stop() {
     comment "$repo" "$number" "プレビュー環境（s${slot}）を消しました。"
   else
     close_preview "$pr" "${OWNER}/${repo}#${number} が閉じたので閉じた。"
+    comment "$repo" "$number" "PR が閉じたので、プレビュー環境（s${slot}）を消しました。"
   fi
 }
 
@@ -179,6 +181,38 @@ reclaim() {
     comment "$repo" "$n" "プレビュー環境（s${slot}）は ${TTL_DAYS} 日使われなかったので回収しました。\`/preview\` とコメントすると作り直せます。"
     echo "reclaimed s${slot}: ${OWNER}/${repo}#${n} (last used ${used})"
   done < <(previews)
+}
+
+report() {
+  local sha="$1" state="$2" description="$3" url="$4" found branch slot repo number tag body id
+  found="$(gh pr list -R "$GITHUB_REPOSITORY" --state open --label preview --limit 100 \
+    --json headRefName,headRefOid,labels \
+    --jq '.[] | [.headRefOid, .headRefName, ([.labels[].name | select(test("^slot-[0-9]+$")) | ltrimstr("slot-")] | first // "")] | @tsv' \
+    | awk -F '\t' -v s="$sha" '$1 == s { print $2 "\t" $3; exit }')"
+  if [ -z "$found" ]; then
+    echo "no open preview at ${sha}"
+    return
+  fi
+  IFS=$'\t' read -r branch slot <<< "$found"
+  read -r repo number <<< "$(source_of "$branch")"
+  tag="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}" --jq '.commit.message | capture("use (?<tag>sha-[0-9a-f]{7}) of").tag')"
+  if [ "$state" = success ]; then
+    body="プレビュー環境で ${tag} が使えるようになりました: $(url_of "$slot")"
+  else
+    body="プレビュー環境（s${slot}）で ${tag} の同期か起動に失敗しました。
+
+\`\`\`
+${description//\`/}
+\`\`\`
+
+Argo CD の Application \`tolo-s${slot}\` で詳細を見られます: <${url}>"
+  fi
+  for id in $(gh api --paginate "repos/${OWNER}/${repo}/issues/${number}/comments" \
+    --jq ".[] | select(.user.type == \"Bot\" and (.body | startswith(\"${STATUS_MARKER}\"))) | .id"); do
+    gh api -X DELETE "repos/${OWNER}/${repo}/issues/comments/${id}" > /dev/null
+  done
+  comment "$repo" "$number" "${STATUS_MARKER}
+${body}"
 }
 
 main() {
@@ -206,8 +240,9 @@ main() {
       esac
       ;;
     reclaim) reclaim ;;
+    report) report "$STATUS_SHA" "$STATUS_STATE" "$STATUS_DESCRIPTION" "$STATUS_URL" ;;
     *)
-      echo "usage: $0 start|update|stop|reclaim" >&2
+      echo "usage: $0 start|update|stop|reclaim|report" >&2
       exit 2
       ;;
   esac
