@@ -90,9 +90,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
     newTag: sha-965f965
   - name: ghcr.io/pj-hoakari/tolo-observation
-    newTag: sha-7665975
+    newTag: sha-f0c25ba
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
-    newTag: sha-7665975
+    newTag: sha-f0c25ba
   - name: ghcr.io/pj-hoakari/tolo-operation
     newTag: sha-e8e2344
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
