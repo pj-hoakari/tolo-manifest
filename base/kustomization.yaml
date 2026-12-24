@@ -94,9 +94,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
     newTag: sha-e4d1b7d
   - name: ghcr.io/pj-hoakari/tolo-operation
-    newTag: sha-e8e2344
+    newTag: sha-543a781
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
-    newTag: sha-e8e2344
+    newTag: sha-543a781
   - name: ghcr.io/pj-hoakari/tolo-guest
     newTag: sha-5f89672
   - name: ghcr.io/pj-hoakari/tolo-guest-migrate
