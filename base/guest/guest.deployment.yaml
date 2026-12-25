@@ -54,6 +54,8 @@ spec:
               value: http://service-gateway:8090
             - name: GRAPH_AUTHORING_URL
               value: http://service-gateway:8090
+            - name: TENANT_MANAGEMENT_URL
+              value: http://service-gateway:8090
           ports:
             - name: http
               containerPort: 8080
