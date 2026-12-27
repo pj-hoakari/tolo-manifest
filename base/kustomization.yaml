@@ -90,21 +90,21 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-graph-authoring-migrate
     newTag: sha-965f965
   - name: ghcr.io/pj-hoakari/tolo-observation
-    newTag: sha-e4d1b7d
+    newTag: sha-fe1e387
   - name: ghcr.io/pj-hoakari/tolo-observation-migrate
-    newTag: sha-e4d1b7d
+    newTag: sha-fe1e387
   - name: ghcr.io/pj-hoakari/tolo-operation
-    newTag: sha-543a781
+    newTag: sha-9998571
   - name: ghcr.io/pj-hoakari/tolo-operation-migrate
-    newTag: sha-543a781
+    newTag: sha-9998571
   - name: ghcr.io/pj-hoakari/tolo-guest
-    newTag: sha-0fd2812
+    newTag: sha-fc2db7e
   - name: ghcr.io/pj-hoakari/tolo-guest-migrate
-    newTag: sha-0fd2812
+    newTag: sha-fc2db7e
   - name: ghcr.io/pj-hoakari/tolo-realtime
-    newTag: sha-97c5788
+    newTag: sha-c1d1bc6
   - name: ghcr.io/pj-hoakari/tolo-realtime-migrate
-    newTag: sha-97c5788
+    newTag: sha-c1d1bc6
   - name: ghcr.io/pj-hoakari/tolo-notification
     newTag: sha-90fa006
   - name: ghcr.io/pj-hoakari/tolo-notification-migrate
@@ -114,9 +114,9 @@ images:
   - name: ghcr.io/pj-hoakari/tolo-flow-control
     newTag: sha-9d272e9
   - name: ghcr.io/pj-hoakari/tolo-edge-bridge
-    newTag: sha-ca49174
+    newTag: sha-dd8a12d
   - name: ghcr.io/pj-hoakari/tolo-web
-    newTag: sha-2923a13
+    newTag: sha-ccbf4f7
   - name: nats
     newTag: 2-alpine
     digest: sha256:7ae34c25dfd6fe2e01c6483eabef20d796690fdcac6c4d94ca780a6cf9877fde
